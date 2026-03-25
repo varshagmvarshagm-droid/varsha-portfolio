@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Varsha G M · Resume</title>
+    <!-- Google Fonts + Font Awesome 6 -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #e9eef3 0%, #dbe2ea 100%);
+            font-family: 'Inter', sans-serif;
+            padding: 2rem 1.5rem;
+            color: #1e2a3e;
+        }
+
+        /* main card container */
+        .resume-card {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            border-radius: 2rem;
+            box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.25), 0 4px 12px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+            transition: all 0.2s ease;
+        }
+
+        /* 2-column grid */
+        .resume-grid {
+            display: grid;
+            grid-template-columns: 34% 66%;
+            transition: all 0.3s;
+        }
+
+        /* LEFT COLUMN (DARK MODERN) */
+        .sidebar {
+            background: #0F172A;
+            color: #e2e8f0;
+            padding: 2rem 1.8rem;
+            height: 100%;
+        }
+
+        /* profile header */
+        .name {
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: white;
+            margin-bottom: 0.5rem;
+            line-height: 1.2;
+        }
+
+        .title {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #94a3b8;
+            border-left: 3px solid #3b82f6;
+            padding-left: 0.75rem;
+            margin-top: 0.25rem;
+            margin-bottom: 1.5rem;
+        }
+
+        /* contact info */
+        .contact-info {
+            margin: 1.8rem 0 2rem 0;
+            display: flex;
+            flex-direction: column;
+            gap: 0.9rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 0.9rem;
+            font-size: 0.85rem;
+            font-weight: 400;
+            color: #cbd5e1;
+            transition: 0.2s;
+        }
+
+        .contact-item i {
+            width: 1.6rem;
+            font-size: 1rem;
+            color: #60a5fa;
+            text-align: center;
+        }
+
+        .contact-item a {
+            color: #cbd5e1;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .contact-item a:hover {
+            color: white;
+        }
+
+        /* section styling (sidebar) */
+        .section {
+            margin-top: 2rem;
+        }
+
+        .section-title {
+            font-size: 1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #94a3b8;
+            margin-bottom: 1.2rem;
+            border-bottom: 1.5px solid rgba(59,130,246,0.5);
+            display: inline-block;
+            padding-bottom: 0.3rem;
+        }
+
+        /* skills tags */
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            margin-top: 0.5rem;
+        }
+
+        .skill-tag {
+            background: rgba(59,130,246,0.18);
+            border: 0.5px solid rgba(59,130,246,0.4);
+            padding: 0.3rem 0.9rem;
+            border-radius: 40px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: #cbd5e6;
+            transition: all 0.2s;
+        }
+
+        .skill-tag:hover {
+            background: #2563eb30;
+            color: white;
+            border-color: #3b82f6;
+        }
+
+        .skill-category {
+            margin-bottom: 1rem;
+        }
+
+        .skill-category p {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #a0afc3;
+            margin-bottom: 0.5rem;
+            letter-spacing: 0.3px;
+        }
+
+        /* certification items */
+        .cert-item {
+            margin-bottom: 1.2rem;
+        }
+
+        .cert-title {
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .cert-title i {
+            color: #3b82f6;
+            font-size: 0.75rem;
+        }
+
+        .cert-desc {
+            font-size: 0.7rem;
+            color: #94a3b8;
+            margin-top: 0.3rem;
+            line-height: 1.4;
+            padding-left: 1.4rem;
+        }
+
+        .lang-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 0.5rem;
+        }
+
+        .lang-item {
+            background: #1e293b;
+            padding: 0.25rem 1rem;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: #cbd5e1;
+        }
+
+        /* RIGHT COLUMN (MAIN) */
+        .main-content {
+            background: #ffffff;
+            padding: 2rem 2rem 2rem 2rem;
+        }
+
+        .main-section {
+            margin-bottom: 2rem;
+        }
+
+        .main-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #0f172a;
+            letter-spacing: -0.2px;
+            border-left: 4px solid #3b82f6;
+            padding-left: 0.9rem;
+            margin-bottom: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .main-title i {
+            color: #3b82f6;
+            font-size: 1.1rem;
+        }
+
+        /* about text */
+        .about-text {
+            font-size: 0.9rem;
+            line-height: 1.55;
+            color: #334155;
+            background: #f8fafc;
+            padding: 1rem 1.3rem;
+            border-radius: 1.2rem;
+            margin-bottom: 0.5rem;
+            border: 1px solid #eef2ff;
+        }
+
+        /* project cards */
+        .project-card {
+            background: #fefefe;
+            border: 1px solid #e9edf2;
+            border-radius: 1.2rem;
+            padding: 1rem 1.2rem;
+            margin-bottom: 1.3rem;
+            transition: all 0.25s ease;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+        }
+
+        .project-card:hover {
+            border-color: #cbdffc;
+            box-shadow: 0 12px 20px -12px rgba(0, 0, 0, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .project-name {
+            font-weight: 700;
+            font-size: 1rem;
+            color: #0f172a;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 0.5rem;
+            margin-bottom: 0.4rem;
+        }
+
+        .project-tech {
+            font-size: 0.7rem;
+            background: #eef2ff;
+            padding: 0.2rem 0.7rem;
+            border-radius: 20px;
+            font-weight: 500;
+            color: #1e40af;
+        }
+
+        .project-desc {
+            font-size: 0.82rem;
+            color: #475569;
+            line-height: 1.5;
+            margin-top: 0.5rem;
+        }
+
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 0.7rem;
+        }
+
+        .tech-badge {
+            background: #f1f5f9;
+            font-size: 0.65rem;
+            padding: 0.2rem 0.7rem;
+            border-radius: 30px;
+            color: #1e293b;
+            font-weight: 500;
+        }
+
+        /* education items */
+        .edu-item {
+            margin-bottom: 1.3rem;
+            padding-left: 0.5rem;
+            border-left: 2px solid #cbd5e1;
+            padding-left: 1rem;
+        }
+
+        .edu-degree {
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: #0f172a;
+        }
+
+        .edu-institution {
+            font-weight: 500;
+            font-size: 0.8rem;
+            color: #3b82f6;
+            margin: 0.2rem 0 0.2rem;
+        }
+
+        .edu-date {
+            font-size: 0.7rem;
+            color: #5b6e8c;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+            margin-top: 0.2rem;
+        }
+
+        .edu-cgpa {
+            font-size: 0.75rem;
+            color: #2c3e66;
+            background: #f1f5f9;
+            display: inline-block;
+            padding: 0.1rem 0.6rem;
+            border-radius: 20px;
+            margin-top: 0.3rem;
+        }
+
+        hr {
+            margin: 0.5rem 0;
+            border: none;
+            height: 1px;
+            background: #e2e8f0;
+        }
+
+        /* responsive */
+        @media (max-width: 780px) {
+            body {
+                padding: 1rem;
+            }
+            .resume-grid {
+                grid-template-columns: 1fr;
+            }
+            .sidebar {
+                padding: 1.8rem;
+            }
+            .main-content {
+                padding: 1.8rem;
+            }
+            .name {
+                font-size: 1.8rem;
+            }
+        }
+
+        /* print support */
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .resume-card {
+                box-shadow: none;
+                border-radius: 0;
+            }
+            .sidebar {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            .project-card {
+                break-inside: avoid;
+            }
+        }
+
+        /* small details */
+        .fa, .fas, .far {
+            pointer-events: none;
+        }
+        .github-note {
+            font-size: 0.7rem;
+            margin-top: 0.2rem;
+            color: #7e8ba0;
+        }
+    </style>
+</head>
+<body>
+<div class="resume-card">
+    <div class="resume-grid">
+        <!-- LEFT SIDEBAR (DARK) -->
+        <div class="sidebar">
+            <div class="name">Varsha G M</div>
+            <div class="title">MCA Candidate · Entry-Level Software Developer</div>
+
+            <div class="contact-info">
+                <div class="contact-item">
+                    <i class="fas fa-phone-alt"></i>
+                    <span>+91 9380516483</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <a href="mailto:varshagmvarshagm@gmail.com">varshagmvarshagm@gmail.com</a>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>Bangalore, India</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fab fa-github"></i>
+                    <span>github.com/varsha-gm</span>
+                </div>
+            </div>
+
+            <!-- SKILLS section with categories -->
+            <div class="section">
+                <div class="section-title">TECHNICAL SKILLS</div>
+                <div class="skill-category">
+                    <p><i class="fas fa-code" style="font-size: 0.7rem; margin-right: 4px;"></i> Programming</p>
+                    <div class="skill-tags">
+                        <span class="skill-tag">C</span>
+                        <span class="skill-tag">Java (Basic)</span>
+                        <span class="skill-tag">Python (Basic)</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <p><i class="fas fa-globe"></i> Web Technologies</p>
+                    <div class="skill-tags">
+                        <span class="skill-tag">HTML5</span>
+                        <span class="skill-tag">CSS3</span>
+                        <span class="skill-tag">JavaScript (Basic)</span>
+                        <span class="skill-tag">Flask</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <p><i class="fas fa-database"></i> Database</p>
+                    <div class="skill-tags">
+                        <span class="skill-tag">MySQL</span>
+                        <span class="skill-tag">SQL</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <p><i class="fas fa-tools"></i> Tools & Platforms</p>
+                    <div class="skill-tags">
+                        <span class="skill-tag">VS Code</span>
+                        <span class="skill-tag">Git / GitHub</span>
+                        <span class="skill-tag">XAMPP</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CERTIFICATIONS -->
+            <div class="section">
+                <div class="section-title">CERTIFICATIONS</div>
+                <div class="cert-item">
+                    <div class="cert-title"><i class="fas fa-certificate"></i> Python Professional Certification</div>
+                    <div class="cert-desc">Data Types, OOP, File Handling, Libraries — real-world problem solving & hands-on training.</div>
+                </div>
+                <div class="cert-item">
+                    <div class="cert-title"><i class="fas fa-brain"></i> Machine Learning Certification</div>
+                    <div class="cert-desc">Regression, classification, model evaluation; Pandas, NumPy, Scikit-learn workflows.</div>
+                </div>
+            </div>
+
+            <!-- LANGUAGES -->
+            <div class="section">
+                <div class="section-title">LANGUAGES</div>
+                <div class="lang-list">
+                    <span class="lang-item">English</span>
+                    <span class="lang-item">Kannada</span>
+                    <span class="lang-item">Telugu</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- RIGHT MAIN CONTENT -->
+        <div class="main-content">
+            <!-- ABOUT ME -->
+            <div class="main-section">
+                <div class="main-title">
+                    <i class="fas fa-user-astronaut"></i> 
+                    About Me
+                </div>
+                <div class="about-text">
+                    A quick learner with good problem-solving abilities, strong communication skills, and a passion for technology. Seeking an entry-level opportunity to apply my knowledge, contribute to organizational growth, and continuously enhance my technical and professional skills.
+                </div>
+            </div>
+
+            <!-- PROJECTS -->
+            <div class="main-section">
+                <div class="main-title">
+                    <i class="fas fa-laptop-code"></i> 
+                    Projects
+                </div>
+
+                <!-- Project 1: Smart Car Travel App -->
+                <div class="project-card">
+                    <div class="project-name">
+                        <span>🚗 SMART CAR TRAVEL APPLICATION</span>
+                        <span class="project-tech">Academic | Mini Project</span>
+                    </div>
+                    <div class="project-desc">
+                        Full-stack web platform to manage car travel details, user bookings, and travel routes. Integrated Flask backend with MySQL database, and responsive frontend using HTML/CSS. Built on XAMPP environment.
+                    </div>
+                    <div class="tech-stack">
+                        <span class="tech-badge">Python</span>
+                        <span class="tech-badge">Flask</span>
+                        <span class="tech-badge">MySQL</span>
+                        <span class="tech-badge">HTML/CSS</span>
+                        <span class="tech-badge">XAMPP</span>
+                    </div>
+                </div>
+
+                <!-- Project 2: Credit Card Fraud Detection -->
+                <div class="project-card">
+                    <div class="project-name">
+                        <span>💳 Credit Card Fraud Detection</span>
+                        <span class="project-tech">Academic | Mini Project</span>
+                    </div>
+                    <div class="project-desc">
+                        Developed a machine learning model to detect fraudulent transactions. Performed data preprocessing, feature engineering, and trained classifiers using Scikit-learn. Achieved reliable accuracy metrics with imbalanced dataset handling.
+                    </div>
+                    <div class="tech-stack">
+                        <span class="tech-badge">Python</span>
+                        <span class="tech-badge">Pandas</span>
+                        <span class="tech-badge">NumPy</span>
+                        <span class="tech-badge">Scikit-learn</span>
+                        <span class="tech-badge">Matplotlib</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- EDUCATION SECTION -->
+            <div class="main-section">
+                <div class="main-title">
+                    <i class="fas fa-graduation-cap"></i> 
+                    Education
+                </div>
+                
+                <div class="edu-item">
+                    <div class="edu-degree">Master of Computer Applications (MCA)</div>
+                    <div class="edu-institution">Akash Group Of Institutions, Devanahalli</div>
+                    <div class="edu-date">
+                        <i class="far fa-calendar-alt"></i> Dec 2024 – Aug 2026 (Pursuing)
+                    </div>
+                </div>
+
+                <div class="edu-item">
+                    <div class="edu-degree">Bachelor of Computer Applications (BCA)</div>
+                    <div class="edu-institution">Davan Institution and Management, Davanagere</div>
+                    <div class="edu-date">
+                        <i class="far fa-calendar-alt"></i> Nov 2021 – Aug 2024
+                    </div>
+                    <div class="edu-cgpa">CGPA: 7.37 / 10.0</div>
+                </div>
+            </div>
+
+            <!-- Additional highlight: Github & Tools (brief) -->
+            <div class="main-section" style="margin-bottom: 0;">
+                <div class="main-title" style="margin-bottom: 0.5rem;">
+                    <i class="fas fa-terminal"></i> 
+                    Development Toolkit
+                </div>
+                <div style="display: flex; flex-wrap: wrap; gap: 0.6rem; font-size: 0.75rem; background: #F9FAFE; padding: 0.7rem 1rem; border-radius: 1rem;">
+                    <span><i class="fab fa-github"></i> Version Control (Git/GitHub)</span>
+                    <span><i class="fas fa-code-branch"></i> VS Code</span>
+                    <span><i class="fas fa-server"></i> XAMPP Server</span>
+                    <span><i class="fas fa-chart-line"></i> Jupyter Notebook</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>
